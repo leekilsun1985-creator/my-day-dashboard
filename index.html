@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -126,17 +126,79 @@
 
     <!-- 탭 4 : 우리 사무실 -->
     <section id="tab-office" class="tab-panel" aria-labelledby="tabbtn-office" hidden>
-      <figure class="office-figure">
-        <img id="officeImg" src="assets/ai_office.png" alt="AI 오피스에서 일하는 우리 사무실 그림">
-        <figcaption>
-          <b>우리 사무실 · AI 오피스</b>
-          <span>1층부터 3층까지, 오늘의 숫자가 살아 움직여요</span>
-        </figcaption>
-      </figure>
+      <div class="office-container">
+        <figure class="office-figure">
+          <div class="office-stage">
+            <img id="officeImg" src="assets/ai_office.png" alt="AI 오피스에서 일하는 우리 사무실 그림">
+
+            <!-- 3층 오버레이 배지 -->
+            <div class="floor-overlay floor-overlay-3" id="floorOverlay3" data-jump="floor-3">
+              <span class="fo-badge-title">3층 스튜디오</span>
+              <div class="fo-badges">
+                <span class="fo-chip"><b>특강</b> <em id="ob3Lecture">–</em></span>
+                <span class="fo-chip"><b>이달일정</b> <em id="ob3Events">–</em></span>
+              </div>
+            </div>
+
+            <!-- 2층 오버레이 배지 -->
+            <div class="floor-overlay floor-overlay-2" id="floorOverlay2" data-jump="floor-2">
+              <span class="fo-badge-title">2층 일정보드</span>
+              <div class="fo-badges">
+                <span class="fo-chip fo-highlight"><b>오늘일정</b> <em id="ob2Today">–</em></span>
+                <span class="fo-chip"><b>남은할일</b> <em id="ob2Todo">–</em></span>
+              </div>
+            </div>
+
+            <!-- 1층 오버레이 배지 -->
+            <div class="floor-overlay floor-overlay-1" id="floorOverlay1" data-jump="floor-1">
+              <span class="fo-badge-title">1층 메일데스크</span>
+              <div class="fo-badges">
+                <span class="fo-chip"><b>메일</b> <em id="ob1Mail">–</em></span>
+                <span class="fo-chip"><b>택배남음</b> <em id="ob1Courier">–</em></span>
+              </div>
+            </div>
+          </div>
+
+          <figcaption>
+            <div class="office-fig-header">
+              <b>우리 사무실 · AI 오피스</b>
+              <span id="officeUpdated">오늘 실시간 연동</span>
+            </div>
+            <p class="office-subline">층별 캐릭터와 배지에 오늘의 숫자가 실시간으로 연동돼요</p>
+
+            <!-- 그림 바로 밑 한눈에 보기 카드 -->
+            <div class="office-quick-summary">
+              <div class="qs-item" data-jump="floor-3">
+                <div class="qs-floor">3층</div>
+                <div class="qs-label">스튜디오</div>
+                <div class="qs-vals">
+                  <span class="qsv-strong"><em id="qs3L">–</em> 특강</span>
+                  <span><em id="qs3E">–</em> 이달일정</span>
+                </div>
+              </div>
+              <div class="qs-item qs-highlight" data-jump="floor-2">
+                <div class="qs-floor">2층</div>
+                <div class="qs-label">일정보드</div>
+                <div class="qs-vals">
+                  <span class="qsv-strong"><em id="qs2T">–</em> 오늘</span>
+                  <span><em id="qs2Todo">–</em> 할일</span>
+                </div>
+              </div>
+              <div class="qs-item" data-jump="floor-1">
+                <div class="qs-floor">1층</div>
+                <div class="qs-label">데스크</div>
+                <div class="qs-vals">
+                  <span class="qsv-strong"><em id="qs1M">–</em> 메일</span>
+                  <span><em id="qs1C">–</em> 택배</span>
+                </div>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
 
       <div class="section-head">
-        <h2>층별 오늘의 배지</h2>
-        <span class="section-note" id="officeUpdated"></span>
+        <h2>층별 상세 안내</h2>
       </div>
       <div id="floorList" class="floor-list"></div>
 
@@ -166,6 +228,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

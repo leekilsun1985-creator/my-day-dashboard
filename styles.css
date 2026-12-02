@@ -315,13 +315,82 @@ ul{list-style:none;margin:0;padding:0}
 
 /* 우리 사무실 */
 .office-figure{
-  margin:6px 2px 4px;background:#fff;border-radius:24px;overflow:hidden;
+  position:relative;
+  margin:6px 2px 14px;background:#fff;border-radius:24px;overflow:hidden;
   border:1px solid var(--line);box-shadow:var(--shadow);
 }
-.office-figure img{display:block;width:100%;height:auto}
-.office-figure figcaption{padding:13px 15px 15px;display:flex;flex-direction:column;gap:3px}
-.office-figure figcaption b{font-size:13.5px;letter-spacing:-.01em}
-.office-figure figcaption span{font-size:11px;color:var(--muted)}
+.office-stage{
+  position:relative;width:100%;overflow:hidden;
+  border-radius:22px 22px 0 0;
+}
+.office-stage img{display:block;width:100%;height:auto}
+
+/* 층별 일러스트 위 라이브 오버레이 배지 */
+.floor-overlay{
+  position:absolute;z-index:6;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,182,207,.9);
+  border-radius:14px;padding:6px 10px;
+  box-shadow:0 6px 18px rgba(220,100,140,.22);
+  display:flex;flex-direction:column;gap:3px;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s,box-shadow .15s;
+}
+.floor-overlay:active{transform:scale(.96)}
+
+.floor-overlay-3{top:11%;left:12px}
+.floor-overlay-2{top:44%;right:12px}
+.floor-overlay-1{top:73%;left:12px}
+
+.fo-badge-title{
+  font-size:10px;font-weight:800;color:#9b4467;letter-spacing:-.01em;
+  display:flex;align-items:center;gap:4px;
+}
+.fo-badge-title:before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--rose);box-shadow:0 0 6px rgba(239,111,156,.6);
+}
+.fo-badges{display:flex;align-items:center;gap:4px}
+.fo-chip{
+  display:inline-flex;align-items:center;gap:3px;
+  background:#fff5f8;border:1px solid #ffd1e1;border-radius:8px;
+  padding:2px 6px;font-size:10px;color:#634352;
+}
+.fo-chip b{font-weight:600;font-size:9.5px;color:#8c6a7a}
+.fo-chip em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--rose)}
+.fo-highlight{background:#ffe3ee;border-color:#f78fb3}
+.fo-highlight em{color:#d6336c}
+
+.office-figure figcaption{padding:13px 15px 15px;display:flex;flex-direction:column;gap:4px}
+.office-fig-header{display:flex;align-items:center;justify-content:space-between}
+.office-fig-header b{font-size:14px;letter-spacing:-.01em}
+.office-fig-header span{font-size:11px;color:var(--muted)}
+.office-subline{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* 그림 바로 아래 3개 층 요약 바 */
+.office-quick-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.qs-item{
+  background:#fff8fa;border:1px solid var(--pink-200);border-radius:12px;
+  padding:8px 6px;text-align:center;cursor:pointer;transition:transform .12s,background .12s;
+  display:flex;flex-direction:column;gap:2px;
+}
+.qs-item:active{transform:scale(.96);background:#ffeef4}
+.qs-item.qs-highlight{
+  background:#fff0f5;border-color:var(--pink-400);
+  box-shadow:0 2px 10px rgba(247,143,179,.22);
+}
+.qs-floor{font-size:10px;font-weight:800;color:var(--rose)}
+.qs-label{font-size:10px;color:var(--muted)}
+.qs-vals{
+  font-size:11px;font-weight:700;color:var(--ink);
+  margin-top:2px;display:flex;flex-direction:column;gap:1px;
+}
+.qs-vals em{font-style:normal;font-weight:800;color:var(--rose);font-size:13px}
+.qsv-strong{color:#9a4164}
 .floor-list{display:flex;flex-direction:column;gap:10px}
 .floor{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;

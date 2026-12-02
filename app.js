@@ -22,6 +22,12 @@
     contactSearch: $('contactSearch'), searchClear: $('searchClear'),
     contactList: $('contactList'), contactSummary: $('contactSummary'),
     floorList: $('floorList'), officeImg: $('officeImg'), officeUpdated: $('officeUpdated'),
+    ob3Lecture: $('ob3Lecture'), ob3Events: $('ob3Events'),
+    ob2Today: $('ob2Today'), ob2Todo: $('ob2Todo'),
+    ob1Mail: $('ob1Mail'), ob1Courier: $('ob1Courier'),
+    qs3L: $('qs3L'), qs3E: $('qs3E'),
+    qs2T: $('qs2T'), qs2Todo: $('qs2Todo'),
+    qs1M: $('qs1M'), qs1C: $('qs1C'),
     refreshBtn: $('refreshBtn'), lockBtn: $('lockBtn'), toast: $('toast'),
   };
 
@@ -436,8 +442,9 @@
     ];
 
     const floors = (DATA.office && DATA.office.floors) || [];
+    const floorIds = ['floor-1', 'floor-2', 'floor-3'];
     el.floorList.innerHTML = floors.map((f, i) => `
-      <article class="floor">
+      <article class="floor" id="${floorIds[i] || `floor-${i + 1}`}">
         <div class="floor-top">
           <span class="floor-emoji" aria-hidden="true">${esc(f.emoji || '🏢')}</span>
           <div>
@@ -450,6 +457,36 @@
           ${(badgeSets[i] || []).map((b) => `<span class="fbadge"><b>${b.n}</b>${esc(b.label)}</span>`).join('')}
         </div>
       </article>`).join('');
+
+    // 일러스트 위 오버레이 라이브 배지 연동
+    if (el.ob3Lecture) el.ob3Lecture.textContent = upcomingLectures;
+    if (el.ob3Events) el.ob3Events.textContent = monthEvents;
+    if (el.ob2Today) el.ob2Today.textContent = todayEvents.length;
+    if (el.ob2Todo) el.ob2Todo.textContent = remaining;
+    if (el.ob1Mail) el.ob1Mail.textContent = mails.length;
+    if (el.ob1Courier) el.ob1Courier.textContent = courierLeft;
+
+    // 그림 바로 밑 한눈에 보기 카드 연동
+    if (el.qs3L) el.qs3L.textContent = upcomingLectures;
+    if (el.qs3E) el.qs3E.textContent = monthEvents;
+    if (el.qs2T) el.qs2T.textContent = todayEvents.length;
+    if (el.qs2Todo) el.qs2Todo.textContent = remaining;
+    if (el.qs1M) el.qs1M.textContent = mails.length;
+    if (el.qs1C) el.qs1C.textContent = courierLeft;
+
+    // 배지 클릭 시 해당 층 상세 카드로 스크롤
+    document.querySelectorAll('[data-jump]').forEach((item) => {
+      item.onclick = () => {
+        const targetId = item.dataset.jump;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.style.transition = 'box-shadow 0.3s';
+          targetEl.style.boxShadow = '0 0 0 3px #f78fb3';
+          setTimeout(() => { targetEl.style.boxShadow = ''; }, 1200);
+        }
+      };
+    });
 
     const updated = DATA.meta && DATA.meta.updated ? new Date(DATA.meta.updated) : null;
     el.officeUpdated.textContent = updated && !isNaN(updated)

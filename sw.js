@@ -2,7 +2,7 @@
    - 앱 껍데기: 캐시 우선(빠른 실행)
    - data.enc.json: 네트워크 우선(아침 갱신 즉시 반영) + 실패 시 캐시
 */
-const VERSION = 'mydash-v1';
+const VERSION = 'mydash-v3';
 const SHELL = [
   './',
   './index.html',
