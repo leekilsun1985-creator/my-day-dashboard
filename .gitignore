@@ -1,0 +1,5 @@
+# 평문 데이터와 비밀번호는 이 저장소에 들어오지 않습니다.
+data.json
+raw_data.json
+.pin
+*.pin
