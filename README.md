@@ -8,3 +8,9 @@
 - 매일 아침 브리핑 때 데이터가 갱신됩니다.
 
 이 저장소에는 평문 데이터나 비밀번호가 없습니다.
+
+## 배포
+
+- GitHub Pages 주소: https://leekilsun1985-creator.github.io/my-day-dashboard/
+- Pages는 `gh-pages` 브랜치 루트에서 배포됩니다. 갱신할 때는 `main`과 `gh-pages`를 같은 내용으로 푸시합니다(아침 갱신 스크립트가 둘 다 처리합니다).
+- 휴대폰 안드로이드 크롬: 메뉴 → "홈 화면에 추가"로 앱처럼 설치합니다.
