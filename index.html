@@ -91,26 +91,25 @@
 
     <!-- 탭 2 : 메일·할일 -->
     <section id="tab-mail" class="tab-panel" aria-labelledby="tabbtn-mail" hidden>
-      <div class="progress-card">
-        <div class="progress-top">
-          <p class="progress-title">해야 할 일</p>
-          <p class="progress-count"><b id="todoDone">0</b> / <span id="todoTotal">0</span> 완료</p>
-        </div>
-        <div class="progress-bar"><i id="progressFill"></i></div>
-        <p class="progress-sub" id="progressSub">체크하면 오늘 탭과 사무실 탭 숫자도 함께 바뀌어요.</p>
-      </div>
-
-      <div class="section-head">
-        <h2>해야 할 일</h2>
-        <span class="section-note">체크는 이 기기에 저장</span>
-      </div>
-      <div id="todoList" class="card-list"></div>
-
       <div class="section-head">
         <h2>최신 메일</h2>
         <span class="section-note" id="mailCount"></span>
       </div>
       <div id="mailList" class="card-list mail-list"></div>
+
+      <div class="section-head">
+        <h2>해야 할 일</h2>
+        <span class="section-note">체크는 이 기기에 저장</span>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top">
+          <p class="progress-title">오늘의 진행</p>
+          <p class="progress-count"><b id="todoDone">0</b> / <span id="todoTotal">0</span> 완료</p>
+        </div>
+        <div class="progress-bar"><i id="progressFill"></i></div>
+        <p class="progress-sub" id="progressSub">체크하면 오늘 탭과 사무실 탭 숫자도 함께 바뀌어요.</p>
+      </div>
+      <div id="todoList" class="card-list"></div>
     </section>
 
     <!-- 탭 3 : 연락처 -->

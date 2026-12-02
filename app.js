@@ -311,7 +311,7 @@
   function dueChip(t) {
     if (!t.due) return '<span class="due">기한 없음</span>';
     const d = diffDays(t.due, todayStr());
-    if (d < 0) return `<span class="due over">D+${-d}</span>`;
+    if (d < 0) return `<span class="due over">${-d}일 지남</span>`;
     if (d === 0) return '<span class="due today">오늘 마감</span>';
     if (d <= 7) return `<span class="due soon">D-${d}</span>`;
     return `<span class="due">D-${d}</span>`;
@@ -367,7 +367,10 @@
   }
 
   function renderMails() {
-    const mails = [...(DATA.mails || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const mails = [...(DATA.mails || [])].sort((a, b) => {
+      if (!!a.important !== !!b.important) return a.important ? -1 : 1;
+      return (b.date || '').localeCompare(a.date || '');
+    });
     el.mailCount.textContent = `${mails.length}통`;
     el.mailList.innerHTML = mails.map((m) => `
       <article class="mail${m.important ? ' important' : ''}">
