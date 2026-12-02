@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이길선님의 하루</title>
+<meta name="description" content="이길선님만 보는 비공개 하루 대시보드">
+<meta name="theme-color" content="#f9c9dc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="하루">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── 잠금 화면 ─────────────────────────────────────────── -->
+<div id="lock" class="lock">
+  <div class="lock-card">
+    <img class="lock-logo" src="assets/icon-192.png" alt="">
+    <p class="lock-eyebrow">PRIVATE DASHBOARD</p>
+    <h1 class="lock-title">이길선님의 하루</h1>
+    <p class="lock-sub">비밀번호 4자리를 입력해 주세요</p>
+
+    <div class="dots" id="dots" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <p class="lock-error" id="lockError" role="status" aria-live="polite"></p>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key key-ghost" id="keyHelp" aria-label="도움말">?</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key key-ghost" data-key="del" aria-label="지우기">⌫</button>
+    </div>
+
+    <label class="remember">
+      <input type="checkbox" id="remember" checked>
+      <span>이 탭에서 계속 열어두기</span>
+    </label>
+    <p class="lock-foot">일정·메일·연락처는 암호화되어<br>이 기기에서만 열려요 🔒</p>
+  </div>
+</div>
+
+<!-- ── 대시보드 ──────────────────────────────────────────── -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar-text">
+      <p class="hello">이길선님, 오늘도</p>
+      <h1 id="todayTitle">오늘</h1>
+    </div>
+    <button id="lockBtn" class="icon-btn" aria-label="잠그기" title="잠그기">🔒</button>
+  </header>
+
+  <main class="main">
+
+    <!-- 탭 1 : 오늘·일정 -->
+    <section id="tab-today" class="tab-panel" aria-labelledby="tabbtn-today">
+      <div class="hero">
+        <p class="hero-eyebrow" id="heroEyebrow">오늘의 요약</p>
+        <div class="hero-badges">
+          <div class="hero-badge"><b id="badgeTodayEvents">–</b><span>오늘 일정</span></div>
+          <div class="hero-badge"><b id="badgeWeekEvents">–</b><span>이번 주 일정</span></div>
+          <div class="hero-badge"><b id="badgeTodoLeft">–</b><span>남은 할 일</span></div>
+        </div>
+        <p class="hero-line" id="heroLine">오늘 하루도 차분히 정리해 볼게요.</p>
+      </div>
+
+      <div class="section-head">
+        <h2>오늘의 일정</h2>
+        <span class="section-note" id="todayCount"></span>
+      </div>
+      <div id="todayList" class="card-list"></div>
+
+      <div class="section-head">
+        <h2>12월 일정</h2>
+        <span class="section-note">다가오는 순서</span>
+      </div>
+      <div id="upcomingList" class="timeline"></div>
+    </section>
+
+    <!-- 탭 2 : 메일·할일 -->
+    <section id="tab-mail" class="tab-panel" aria-labelledby="tabbtn-mail" hidden>
+      <div class="progress-card">
+        <div class="progress-top">
+          <p class="progress-title">해야 할 일</p>
+          <p class="progress-count"><b id="todoDone">0</b> / <span id="todoTotal">0</span> 완료</p>
+        </div>
+        <div class="progress-bar"><i id="progressFill"></i></div>
+        <p class="progress-sub" id="progressSub">체크하면 오늘 탭과 사무실 탭 숫자도 함께 바뀌어요.</p>
+      </div>
+
+      <div class="section-head">
+        <h2>해야 할 일</h2>
+        <span class="section-note">체크는 이 기기에 저장</span>
+      </div>
+      <div id="todoList" class="card-list"></div>
+
+      <div class="section-head">
+        <h2>최신 메일</h2>
+        <span class="section-note" id="mailCount"></span>
+      </div>
+      <div id="mailList" class="card-list mail-list"></div>
+    </section>
+
+    <!-- 탭 3 : 연락처 -->
+    <section id="tab-contacts" class="tab-panel" aria-labelledby="tabbtn-contacts" hidden>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="contactSearch" class="search-input" type="search" inputmode="search"
+               placeholder="이름이나 번호로 찾기" autocomplete="off">
+        <button id="searchClear" class="search-clear" aria-label="지우기" hidden>×</button>
+      </div>
+      <p class="contact-summary" id="contactSummary"></p>
+      <div id="contactList" class="contact-list"></div>
+    </section>
+
+    <!-- 탭 4 : 우리 사무실 -->
+    <section id="tab-office" class="tab-panel" aria-labelledby="tabbtn-office" hidden>
+      <figure class="office-figure">
+        <img id="officeImg" src="assets/ai_office.png" alt="AI 오피스에서 일하는 우리 사무실 그림">
+        <figcaption>
+          <b>우리 사무실 · AI 오피스</b>
+          <span>1층부터 3층까지, 오늘의 숫자가 살아 움직여요</span>
+        </figcaption>
+      </figure>
+
+      <div class="section-head">
+        <h2>층별 오늘의 배지</h2>
+        <span class="section-note" id="officeUpdated"></span>
+      </div>
+      <div id="floorList" class="floor-list"></div>
+
+      <div class="office-actions">
+        <button id="refreshBtn" class="soft-btn">🔄 최신 정보로 새로고침</button>
+        <p class="office-foot">아침 브리핑 때 자동으로 갱신됩니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="대시보드 탭">
+    <button id="tabbtn-today" class="tab active" role="tab" data-tab="today" aria-selected="true">
+      <span class="tab-ico">🗓️</span><span class="tab-label">오늘·일정</span>
+    </button>
+    <button id="tabbtn-mail" class="tab" role="tab" data-tab="mail" aria-selected="false">
+      <span class="tab-ico">✉️</span><span class="tab-label">메일·할일</span>
+    </button>
+    <button id="tabbtn-contacts" class="tab" role="tab" data-tab="contacts" aria-selected="false">
+      <span class="tab-ico">📞</span><span class="tab-label">연락처</span>
+    </button>
+    <button id="tabbtn-office" class="tab" role="tab" data-tab="office" aria-selected="false">
+      <span class="tab-ico">🏢</span><span class="tab-label">우리 사무실</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
